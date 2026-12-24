@@ -52,7 +52,7 @@ The complete loop (a PR per case, agents reacting to labels, CI on every change)
 
    The script opens a PR with the new case and adds the `automate` label. The authoring workflow picks it up on a runner, and the agent pushes its test and report to the PR.
 
-Replays are published as static pages when `VERCEL_PROJECT_ID` and `VERCEL_ORG_ID` are set on the runners. Without them, runs are still visible in the local control room.
+Replays are published on GitHub Pages when the repository has a `gh-pages` branch: [Published replays](../operations/runners.md#published-replays). Without it, runs are still visible in the local control room.
 
 ## macOS notes
 

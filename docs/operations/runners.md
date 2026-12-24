@@ -25,11 +25,20 @@ All runners read `~qa/.config/qa-runner.env` (mode 600). The setup script create
 |---|---|
 | `ANTHROPIC_API_KEY` | Model access for the agents. Or `ANTHROPIC_BASE_URL` and `ANTHROPIC_AUTH_TOKEN` for a gateway. |
 | `QA_EVENTS_URL` | Control room, usually `http://127.0.0.1:17000` |
-| `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`, `VERCEL_TOKEN` | Optional. Publish replays as static pages. |
 | `QA_AGENT_MODEL` | Optional. Model for the agents. |
 | `PATH` | Must include Node 24, Docker and the Claude Code CLI |
 
 Restart the runners after changing it: `sudo systemctl restart 'qa-runner-*'`.
+
+## Published replays
+
+The author and CI workflows publish each run's replay to the `gh-pages` branch, under `replays/<run>/`, and link it from the pull request. To turn it on, create the branch:
+
+```bash
+git push origin "$(git commit-tree "$(git mktree < /dev/null)" -m "docs(replays): empty site"):refs/heads/gh-pages"
+```
+
+GitHub serves a branch with this name as the repository's Pages site; check it under **Settings → Pages**. A new page takes about a minute to appear. Published replays are public and stay until someone deletes them from the branch.
 
 ## Public repositories
 

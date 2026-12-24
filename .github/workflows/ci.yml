@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
 
 concurrency: { group: "ci-${{ github.ref }}", cancel-in-progress: true }
-permissions: { contents: write, pull-requests: write, issues: write }
+permissions: { contents: write, pull-requests: write, issues: write, pages: write }   # pages: publish-replay.sh requests the build
 
 jobs:
   unit:
@@ -25,8 +25,8 @@ jobs:
         with: { node-version: 24 }
       - run: npm ci && npm test
         working-directory: apps/mes
-      - name: guard-heal self-test
-        run: node tools/guard-heal.test.mjs
+      - name: tools (guard-heal, publish-replay)
+        run: node --test "tools/*.test.mjs"
       - name: control room (narration, event store)
         run: npm ci && npm test
         working-directory: apps/control-room
@@ -65,6 +65,7 @@ jobs:
       - name: Publish the replay (screen + agent steps)
         id: replay
         if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
         run: echo "url=$(tools/pipeline/publish-replay.sh)" >> "$GITHUB_OUTPUT"
 
       - name: Report to PR and n8n

@@ -10,7 +10,7 @@ on:
     inputs:
       case: { description: "Case id (CP-xxx)", required: true }
 
-permissions: { contents: write, pull-requests: write }
+permissions: { contents: write, pull-requests: write, pages: write }   # pages: publish-replay.sh requests the build
 
 jobs:
   author:
@@ -54,6 +54,7 @@ jobs:
       - name: Publish the replay (screen + agent steps)
         id: replay
         if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
         run: echo "url=$(tools/pipeline/publish-replay.sh)" >> "$GITHUB_OUTPUT"
       - name: Agent report on the PR (also when it finds a discrepancy)
         if: always() && github.event_name == 'pull_request'
